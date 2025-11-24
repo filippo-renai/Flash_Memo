@@ -1,2 +1,2 @@
 # Flash_Memo
-Create a flash card to remember words in another language
+try it -> https://filippo-renai.github.io/Flash_Memo/
