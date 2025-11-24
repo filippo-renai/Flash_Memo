@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flash Memo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <style>
+    body { 
+      font-family: 'Arial', sans-serif; 
+      padding: 20px; 
+      background: #fff4e6; 
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    h1 { 
+      text-align: center; 
+      font-family: 'Press Start 2P', monospace;
+      font-size: 28px;
+      color: #ff8c1a;
+      text-shadow:
+        2px 2px 0 #000,
+        4px 4px 0 #555;
+    }
+    .container { 
+      max-width: 500px; 
+      margin: 0 auto; 
+      width: 100%; 
+    }
+    textarea { 
+      width: 100%; 
+      height: 120px; 
+      padding: 10px; 
+      font-size: 16px; 
+      font-family: 'Press Start 2P', monospace;
+      background: #fff8e1;
+      border: 2px solid #ff8c1a;
+      border-radius: 6px;
+    }
+    #error {
+      color: red;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 14px;
+      margin-top: 5px;
+      min-height: 20px;
+    }
+    .buttons { 
+      margin-top: 10px; 
+      display: flex; 
+      gap: 10px; 
+      justify-content: center; 
+    }
+    footer { 
+      margin-top: 30px; 
+      text-align: center; 
+    }
+    button { 
+      padding: 10px 15px; 
+      font-size: 24px; 
+      cursor: pointer; 
+      background: #ff8c1a; 
+      border: none; 
+      color: white; 
+      border-radius: 6px; 
+      font-family: 'Press Start 2P', monospace;
+    }
+    footer a {
+      text-decoration: none;
+      font-size: 28px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>
+      FLASH MEMO
+      <button style="font-size:14px; padding:5px 10px; background:#ff8800; border:none; color:white; border-radius:6px;" onclick="showHelp()">🤔</button>
+    </h1>
+
+    <textarea placeholder="Example: hello,ciao,ciao come stai?; perfetto,perfect, il cielo è perfetto"></textarea>
+    <p id="error"></p>
+
+    <div class="buttons">
+      <button onclick="showWord()">📖</button>
+      <button onclick="newWord()">📝</button>
+      <button onclick="clearTextarea()">🗑️</button>
+    </div>
+
+    <footer>
+      <p>
+        <a href="https://github.com/filippo-renai" target="_blank" title="Creator">👨‍💻</a>
+      </p>
+    </footer>
+  </div>
+
+  <script>
+    let index = 0;
+    let words = [];
+
+    const buttonExplanation = `
+🤝𝐖𝐄𝐋𝐂𝐎𝐌𝐄
+
+📖 (Show Word / Next Word) - Displays the next saved word in the textarea in this format:
+word1 <-> word2
+word3
+Loops through all saved words. Shows "No words saved yet!" if the list is empty. (more words just use;)
+
+📝 (New Word / Save Word) - Saves the typed words separated by commas into the internal list. If less than 2 words are typed, shows "Incorrect format!". If only 2 words, automatically adds a placeholder for the third. Clears textarea after saving.
+
+🗑️ (Clear / Reset Textarea) - Clears the textarea and any error messages below it.
+
+👨‍💻 (Footer / Creator Link) - Opens the creator's GitHub page in a new tab.
+
+Workflow: 1) Type words separated by commas, 2) Press 📝 to save, 3) Press 📖 to display, 4) Use 🗑️ to clear, 5) Click 🤔 for instructions.
+`;
+
+    function showHelp() {
+      alert(buttonExplanation);
+    }
+
+    function showWord() {
+      const textarea = document.querySelector('textarea');
+
+      if (words.length === 0) {
+        document.getElementById('error').textContent = 'No words saved yet!';
+        return;
+      }
+
+      document.getElementById('error').textContent = '';
+      index = (index + 1) % words.length; 
+      textarea.value = connectPhrases(words[index]); 
+    }
+
+    function newWord() {
+      const textarea = document.querySelector('textarea');
+      const error = document.getElementById('error');
+      error.textContent = '';
+
+
+      let arr = textarea.value.split(';')
+      for (let index = 0; index < arr.length; index++) {
+        const element = arr[index];
+        if (element === '') return;
+
+        element.split(';')
+
+        const parts = element.split(',').map(x => x.trim());
+        if (parts.length < 2) {
+          error.textContent = 'Incorrect format!';
+          return;
+        }
+
+        words.push(parts.length === 3 ? element : element + ',No phrase');
+        
+      }
+
+      textarea.value = '';
+    }
+
+    function connectPhrases(input) {
+      const arr = input.split(',').map(x => x.trim()).filter(x => x !== '');
+      return arr[0] + ' <-> ' + arr[1] + '\n\n' + arr[2];
+    }
+
+    function clearTextarea() {
+      const textarea = document.querySelector('textarea');
+      textarea.value = '';
+      document.getElementById('error').textContent = '';
+    }
+  </script>
+</body>
+</html>
